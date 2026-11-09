@@ -1,0 +1,46 @@
+{
+  "name": "habitbar",
+  "productName": "HabitBar",
+  "version": "1.0.0",
+  "description": "A menu-bar habit and hobby tracker with goals, dashboards and a calendar.",
+  "main": "src/main.js",
+  "author": "HabitBar",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "test": "node test/stats.test.js && node test/report.test.js",
+    "dist": "electron-builder --mac dmg",
+    "dist:win": "electron-builder --win nsis"
+  },
+  "devDependencies": {
+    "electron": "^45.2.3",
+    "electron-builder": "^26.18.0"
+  },
+  "build": {
+    "appId": "com.habitbar.app",
+    "productName": "HabitBar",
+    "files": [
+      "src/**/*",
+      "assets/**/*",
+      "package.json"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "assets/icon.png",
+      "target": [
+        { "target": "dmg", "arch": ["arm64", "x64"] }
+      ],
+      "extendInfo": {
+        "LSUIElement": true
+      }
+    },
+    "dmg": {
+      "title": "HabitBar ${version}",
+      "window": { "width": 540, "height": 380 }
+    },
+    "win": {
+      "icon": "assets/icon.png",
+      "target": ["nsis"]
+    }
+  }
+}
