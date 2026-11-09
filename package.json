@@ -9,7 +9,7 @@
   "scripts": {
     "start": "electron .",
     "test": "node test/stats.test.js && node test/report.test.js",
-    "dist": "electron-builder --mac dmg --publish never",
+    "dist": "electron-builder --mac dmg --arm64 --x64 --publish never",
     "dist:win": "electron-builder --win nsis --publish never"
   },
   "devDependencies": {
